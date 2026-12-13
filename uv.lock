@@ -9,6 +9,7 @@ source = { editable = "." }
 dependencies = [
     { name = "django" },
     { name = "django-components" },
+    { name = "django-htmx" },
     { name = "django-vite" },
 ]
 
@@ -40,6 +41,7 @@ requires-dist = [
     { name = "django-components", specifier = ">=0.150,<0.153" },
     { name = "django-crispy-forms", marker = "extra == 'crispy'", specifier = ">=2.6" },
     { name = "django-filter", marker = "extra == 'tables'", specifier = ">=25.2" },
+    { name = "django-htmx", specifier = ">=1.29.0" },
     { name = "django-tables2", marker = "extra == 'tables'", specifier = ">=3.0" },
     { name = "django-vite", specifier = ">=3.1,<4.0" },
     { name = "mkdocs-material", marker = "extra == 'docs'", specifier = ">=9.7" },
@@ -314,6 +316,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/07/ee/c0f950fe24f3e0b69d054ad957f9229632b50bdc78e968f966d8b4efe16a/django_filter-26.2.tar.gz", hash = "sha256:fd5cc83995fbe9f5f07fb5dcda16fde0f04de1ecf8ef82628b6c0ec921b751af", size = 144828, upload-time = "2026-10-03T12:01:01.007Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/4a/92/6b098caa5b980a9d13a8db4825b7670410fa572e9195e39648f7700f2a37/django_filter-26.2-py3-none-any.whl", hash = "sha256:df8f737841d6359df00b84dda9b5ab59067fe60292091f1bdae1e3e6281cedb0", size = 94077, upload-time = "2026-10-03T12:00:59.162Z" },
+]
+
+[[package]]
+name = "django-htmx"
+version = "1.29.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "asgiref" },
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/66/cc/b0619004ed73a4a2bfa50d14b00a8228407b01994df73613584523ab3056/django_htmx-1.29.0.tar.gz", hash = "sha256:337dfa35b8da13fd68bf968f2b9cc9a4144a4e71f06c204d7ff10f7343988102", size = 204340, upload-time = "2026-08-05T23:42:09.457Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ec/72/1f5f35d719b355e5c051378ae4859586f59c9db08708f02fea358376c130/django_htmx-1.29.0-py3-none-any.whl", hash = "sha256:0ec5be1645ed71e6787bd75e0250624f00274ac3bb1730f07b6629a95688929b", size = 224954, upload-time = "2026-08-05T23:42:08.142Z" },
 ]
 
 [[package]]

@@ -1,7 +1,8 @@
-{% load static i18n component_tags adminlte %}<!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE|default:'en' }}"
-      dir="{% if adminlte.layout_rtl %}rtl{% else %}ltr{% endif %}"
-      {% if adminlte.dark_mode %}data-bs-theme="dark"{% endif %}>
+{% load static i18n component_tags adminlte django_htmx %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}" dir="{% if adminlte.layout_rtl %}rtl{% else %}ltr{% endif %}" {% if
+    adminlte.dark_mode %}data-bs-theme="dark" {% endif %}>
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -12,19 +13,24 @@
     {% block adminlte_css %}{% endblock %}
 
     {# Front-end assets. Default "vite" pipeline (HMR/dev); "static" loads the
-       pre-built bundle shipped in the package so no Node/npm is required. #}
+    pre-built bundle shipped in the package so no Node/npm is required. #}
     {% block adminlte_assets %}
-        {% if adminlte.assets_mode == "static" %}
-            {% include "adminlte/partials/_assets_prebuilt.html" %}
-        {% else %}
-            {% include "adminlte/partials/_assets_vite.html" %}
-        {% endif %}
+    {% if adminlte.assets_mode == "static" %}
+    {% include "adminlte/partials/_assets_prebuilt.html" %}
+    {% else %}
+    {% include "adminlte/partials/_assets_vite.html" %}
+    {% endif %}
     {% endblock %}
 
     {% component_css_dependencies %}
     {% block extra_css %}{% endblock %}
+
+
+    {% htmx_script %}
 </head>
-<body class="{% block body_class %}{% adminlte_body_classes %}{% endblock %}">
+
+<body class="{% block body_class %}{% adminlte_body_classes %}{% endblock %}"
+    hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
     {% if adminlte.preloader %}{% include "adminlte/partials/preloader.html" %}{% endif %}
 
     <div class="app-wrapper">
@@ -48,4 +54,5 @@
     {% component_js_dependencies %}
     {% block extra_js %}{% endblock %}
 </body>
+
 </html>
